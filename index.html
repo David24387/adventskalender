@@ -66,6 +66,26 @@ header{justify-content:flex-end;padding:10px 16px;border:0;background:transparen
 #mobileGiveawayBar{display:block;flex:0 0 auto;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:white;border-top:1px solid #dce5ef}
 #mobileGiveawayBar .primary{min-height:44px;padding:12px}
 }
+/* Embedded mobile: keep the actual entry action at the start of the door. */
+@media (max-width:760px), (pointer:coarse){
+#modal[open]{height:auto;max-height:calc(100vh - 16px);max-height:min(calc(100dvh - 16px), 440px);overflow-y:auto;overflow-x:hidden;display:block;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:0;overscroll-behavior-y:auto}
+#doorScroll{display:flex;flex-direction:column;overflow:visible;min-height:0;padding:16px 16px 24px;touch-action:auto}
+#mobileGiveawayBar,#jumpToGiveaway{display:none}
+#modal .close{position:sticky;top:6px;float:right;margin:6px 8px 0 0}
+#modalDate{order:-4;margin-right:44px}
+#modalTitle{order:-3;margin:8px 40px 12px 0;font-size:23px}
+#dailyGiveaway{order:-2;display:flex;flex-direction:column;padding:12px;margin:0 0 14px}
+#dailyGiveaway .prize-preview{display:contents}
+#dailyGiveaway .section-kicker,#giveawayTitle{order:-6}
+#prizeName{order:-5;margin:4px 0 8px}
+#identity{order:-4;margin:4px 0}
+#participationForm{order:-3;display:flex;flex-direction:column}
+#participationForm #participate{order:-1;margin:4px 0 8px}
+#participationForm:has(#identityFields:not([hidden])) #participate{order:0}
+#feedback,#serviceNote{order:-2}
+#dailyGiveaway .prize-image,#dailyGiveaway .prize-placeholder{margin-top:12px}
+#contentIcon{margin-top:12px}
+}
 </style>
 <header><button id="adminExit" class="admin-top" hidden>✕ Redaktionsbereich verlassen</button><button id="adminOpen" class="admin-top">🔑 Redaktionsbereich</button></header>
 <main>
@@ -202,7 +222,7 @@ window.addEventListener('message',event=>{if(!IDENTITY_CHANNEL||event.source!==p
 $('jumpToGiveaway').addEventListener('click',()=>{
  const modal=$('modal'),target=$('dailyGiveaway'),inner=$('doorScroll');
  const mobile=getComputedStyle(inner).display!=='contents';
- const scroller=mobile?inner:modal;
+ const scroller=modal;
  const destination=mobile?$('participate'):target;
  target.focus({preventScroll:true});
  scroller.scrollTo({top:scroller.scrollTop+destination.getBoundingClientRect().top-scroller.getBoundingClientRect().top-(mobile?Math.max(18,scroller.clientHeight-destination.offsetHeight-24):18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
