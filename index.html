@@ -56,6 +56,16 @@ header{justify-content:flex-end;padding:10px 16px;border:0;background:transparen
 .prize-placeholder span{font-size:52px}.prize-placeholder small{font-size:12px;color:#536a83}
 .prize-image-caption{margin:6px 0 0;font-size:10px;color:#64758c;text-align:center}#prizeName{margin:16px 0 8px;font-size:19px}#prizeText{margin-top:0}@media(max-width:480px){.prize-image{height:190px}.prize-placeholder{min-height:180px}}
 .advent-frame{padding-bottom:42px!important;overflow:visible}.advent-frame .board-caption{padding-bottom:24px}#modal{max-height:calc(100dvh - 32px);overscroll-behavior:contain;scrollbar-gutter:stable}@media(max-width:480px){.advent-frame{padding-bottom:26px!important}#modal{max-height:calc(100dvh - 16px)}}
+
+/* Mobile door dialog: independent scroll area and persistent navigation. */
+#doorScroll{display:contents}#mobileGiveawayBar{display:none}
+@media (max-width:760px), (pointer:coarse){
+#modal[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:auto;width:calc(100% - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100% - 16px);max-height:min(calc(100% - 16px),calc(100dvh - 16px));padding:0;overflow:hidden;overscroll-behavior:contain;scrollbar-gutter:auto;border-radius:16px}
+#doorScroll{display:block;flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;padding:44px 18px 24px;scroll-padding-bottom:24px}
+#modal .close{z-index:5;top:6px;right:8px;width:40px;height:40px;background:white;border-radius:50%;box-shadow:0 1px 5px #0002}
+#mobileGiveawayBar{display:block;flex:0 0 auto;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:white;border-top:1px solid #dce5ef}
+#mobileGiveawayBar .primary{min-height:44px;padding:12px}
+}
 </style>
 <header><button id="adminExit" class="admin-top" hidden>✕ Redaktionsbereich verlassen</button><button id="adminOpen" class="admin-top">🔑 Redaktionsbereich</button></header>
 <main>
@@ -65,7 +75,7 @@ header{justify-content:flex-end;padding:10px 16px;border:0;background:transparen
 <div class="advent-frame"><div class="garland" aria-hidden="true"><span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span></div><section class="grid" id="grid" aria-label="24 Adventskalendertürchen vor dem EUROMASTER-Teamfoto"></section></div>
 
 </main>
-<dialog id="modal" aria-labelledby="modalTitle"><button class="close" id="close" aria-label="Schließen">×</button>
+<dialog id="modal" aria-labelledby="modalTitle"><button class="close" id="close" aria-label="Schließen">×</button><div id="doorScroll">
 <div class="gift" id="contentIcon" aria-hidden="true"></div><div class="eyebrow category" id="modalDate"></div><h2 id="modalTitle"></h2><p id="modalIntro"></p><button type="button" class="giveaway-jump" id="jumpToGiveaway" aria-controls="dailyGiveaway">Zum Gewinnspiel <span aria-hidden="true">↓</span></button>
 <figure id="recipeFigure" class="recipe-figure" hidden><img id="recipeImage" alt="" width="1200" height="800"><figcaption id="recipeCaption"></figcaption></figure>
 <audio id="doorAudio" preload="none" loop></audio>
@@ -73,7 +83,7 @@ header{justify-content:flex-end;padding:10px 16px;border:0;background:transparen
 <section class="content-card" aria-label="Dein Weihnachtsgeschenk"><h3 id="materialsTitle"></h3><p id="materials"></p><h3>So geht’s</h3><ol id="steps"></ol><p id="contentTip" class="tip"></p></section>
 <section class="giveaway" id="dailyGiveaway" tabindex="-1" aria-labelledby="giveawayTitle"><div class="section-kicker">Zusätzlich für dich</div><h3 id="giveawayTitle">🎁 Deine tägliche Gewinnchance</h3><div class="prize-preview"><img class="prize-image" id="prizeImage" hidden alt=""><p class="prize-image-caption" id="prizeImageCaption" hidden>Beispielbild – Abbildung kann abweichen.</p><div class="prize-placeholder" id="prizePlaceholder" role="img" aria-label="Platzhalter für das Preisbild"><span aria-hidden="true">🎁</span><strong id="prizePlaceholderLabel">Dein Tagesgewinn</strong><small>Öffne dein Türchen und sichere dir deine Gewinnchance!</small></div><h4 id="prizeName"></h4><p id="prizeText"></p></div><p id="identity" role="status"></p>
 <form id="participationForm"><div class="identity-row" id="identityFields"><div><label for="participantName">Dein Name</label><input id="participantName" name="name" autocomplete="name" maxlength="120" required></div><div><label for="participantEmail">Deine E-Mail-Adresse</label><input id="participantEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div></div><p class="note">Mit „Jetzt teilnehmen“ werden Name und E-Mail für die heutige Verlosung in die zentrale Teilnehmerliste eingetragen. Pro E-Mail-Adresse ist eine Teilnahme je Tag möglich.</p><p class="note" id="legalLinks" hidden></p><button class="primary" id="participate" type="button">Jetzt teilnehmen</button></form>
-<p id="feedback" class="feedback" role="status"></p><p class="note" id="serviceNote"></p></section></dialog>
+<p id="feedback" class="feedback" role="status"></p><p class="note" id="serviceNote"></p></section></div><div id="mobileGiveawayBar"><button type="button" class="primary" id="mobileGiveawayJump">Zum Gewinnspiel / Teilnahme ↓</button></div></dialog>
 <dialog id="adminModal" aria-labelledby="adminTitle"><form id="adminForm"><button type="button" class="close" id="adminClose" aria-label="Schließen">×</button><div class="eyebrow" style="color:#8c612c">Redaktionsbereich</div><h2 id="adminTitle">Ein Blick hinter die Türchen.</h2><p>Mit dem Vorschau-Passwort kannst du alle 24 Türchen öffnen. Testklicks bleiben in der Vorschau und werden nicht an die Teilnehmerliste gesendet.</p><label for="adminPassword">Vorschau-Passwort</label><input id="adminPassword" type="password" autocomplete="current-password" required><button class="primary" type="submit">Vorschau freischalten</button><p id="adminError" role="status"></p><p class="note">Oberflächenschutz für die redaktionelle Vorschau. Keine geschützte Verwaltung von Teilnehmerdaten.</p></form></dialog><script>
 'use strict';
 const YEAR=2026;
@@ -164,7 +174,7 @@ function openDoor(day){if(!available(day))return;rememberOpened(day);render();ac
  $('recipeFigure').hidden=!c.image;if(c.image){$('recipeImage').src=c.image.src;$('recipeImage').alt=c.image.alt;$('recipeCaption').textContent=c.image.caption||'';}else{$('recipeImage').removeAttribute('src');}
  $('steps').className=c.stepImages?'illustrated':'';$('steps').replaceChildren(...c.steps.map((step,index)=>{const li=document.createElement('li');if(c.stepImages?.[index]){const img=document.createElement('img');img.className='step-image';img.src=c.stepImages[index].src;img.alt=c.stepImages[index].alt;img.width=520;img.height=325;li.append(img);const description=document.createElement('span');description.className='step-text';const number=document.createElement('strong');number.className='step-number';number.textContent=(index+1)+'. ';description.append(number,document.createTextNode(step));li.append(description);}else li.textContent=step;return li;}));$('contentTip').textContent=c.tip;
  setDoorSong(c.song);
- $('feedback').textContent='';renderPrize();updateIdentity();$('modal').showModal();$('modal').scrollTop=0;
+ $('feedback').textContent='';renderPrize();updateIdentity();$('modal').showModal();$('modal').scrollTop=0;$('doorScroll').scrollTop=0;
 }
 $('participantEmail').addEventListener('input',()=>{$('feedback').textContent='';syncParticipation();});
 $('participationForm').addEventListener('submit',event=>event.preventDefault());
@@ -190,10 +200,14 @@ fetch(CONFIG_URL,{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw 
 const IDENTITY_CHANNEL=null;
 window.addEventListener('message',event=>{if(!IDENTITY_CHANNEL||event.source!==parent||event.data?.channel!==IDENTITY_CHANNEL)return;staffbaseUser=event.data.user;updateIdentity();});
 $('jumpToGiveaway').addEventListener('click',()=>{
- const modal=$('modal'),target=$('dailyGiveaway');
+ const modal=$('modal'),target=$('dailyGiveaway'),inner=$('doorScroll');
+ const mobile=getComputedStyle(inner).display!=='contents';
+ const scroller=mobile?inner:modal;
+ const destination=mobile?$('participate'):target;
  target.focus({preventScroll:true});
- modal.scrollTo({top:modal.scrollTop+target.getBoundingClientRect().top-modal.getBoundingClientRect().top-18,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ scroller.scrollTo({top:scroller.scrollTop+destination.getBoundingClientRect().top-scroller.getBoundingClientRect().top-(mobile?Math.max(18,scroller.clientHeight-destination.offsetHeight-24):18),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 });
+$('mobileGiveawayJump').addEventListener('click',()=>$('jumpToGiveaway').click());
 $('musicToggle').addEventListener('click',toggleMusic);
 $('modal').addEventListener('close',stopDoorSong);
 $('modal').addEventListener('cancel',stopDoorSong);
